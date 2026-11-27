@@ -289,7 +289,9 @@ function renderVisits(vis) {
 // ---------- navegación ----------
 let currentView = 'info';
 function showView(v) {
-  if (!['info', 'tablero', 'consulta', 'ied'].includes(v)) v = 'info';
+  if (!['info', 'tablero', 'consulta', 'ied', 'campo'].includes(v)) v = 'info';
+  // El perfil de personal de campo solo tiene la pestaña de validación de campo.
+  if (typeof CAMPO_ROL !== 'undefined' && CAMPO_ROL === 'campo') v = 'campo';
   currentView = v;
   document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v ? 'true' : 'false'));
   document.querySelectorAll('.view').forEach(el => { el.hidden = el.id !== 'v-' + v; });

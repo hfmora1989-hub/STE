@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Consulta beneficiarios STE</title>
-<link rel="stylesheet" href="/assets/styles.f7ff86406b1400b4.css">
+<link rel="stylesheet" href="/assets/styles.5dda66a55446f726.css">
 </head>
 <body>
 <section id="authPanel" class="auth-panel card" aria-labelledby="authTitle">
   <div class="auth-logo"><img src="/assets/consorcio.8ac83a97e9c4183e.png" alt="Consorcio CSC Movi Escolar 25"></div>
-  <h1 id="authTitle">Consulta STE · Acceso autorizado</h1>
+  <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Subsidio de Transporte Escolar</p>
+  <h1 id="authTitle">Consulta <mark>STE</mark> · Acceso autorizado</h1>
   <p>Ingrese con su cuenta para consultar la base compartida.</p>
   <form id="loginForm">
     <label>Correo <input id="email" type="email" autocomplete="username" required></label>
@@ -49,20 +50,43 @@
   <button role="tab" data-view="tablero" aria-selected="false">Tablero de visitas</button>
   <button role="tab" data-view="consulta" aria-selected="false">Consulta por documento</button>
   <button role="tab" data-view="ied" aria-selected="false">Visitas IED</button>
+  <button role="tab" data-view="campo" aria-selected="false">Validación de campo</button>
 </div></nav>
 
 <main>
 <!-- ================= INFORMACIÓN GENERAL ================= -->
 <div class="view info" id="v-info">
-  <section class="card">
-    <h2>Subsidio de Transporte Escolar (STE)</h2>
+  <section class="hero" aria-labelledby="heroTitle">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Información general · 2026</p>
+    <h2 id="heroTitle" class="display">Subsidio de <mark>Transporte</mark> Escolar</h2>
     <p class="lead">Apoyo económico de la Secretaría de Educación del Distrito para que los estudiantes de colegios oficiales de Bogotá que viven lejos de su sede lleguen a clase. Se paga por días de asistencia, en cinco ciclos al año, a través de DaviPlata o de la tarjeta TuLlave.</p>
     <div id="infoData"></div>
   </section>
 
-  <div class="info-grid" style="margin-top:16px">
-    <section class="card">
-      <h2>¿Quién puede recibirlo?</h2>
+  <section class="shell" aria-labelledby="shellTitle">
+    <div class="shell-h">
+      <h3 id="shellTitle">Ciclos y bases de pago 2026</h3>
+      <p class="pill-track"><span class="pill-k">Pago por</span><span class="pill">DaviPlata</span><span class="pill">TuLlave</span></p>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat-v">$5.600</span><span class="stat-k">valor del día 2026 ($5.100 en ciclos 2025)</span></div>
+      <div class="stat"><span class="stat-v">5</span><span class="stat-k">ciclos de pago al año</span></div>
+      <div class="stat"><span class="stat-v">2 km</span><span class="stat-k">distancia peatonal mínima, grados 1 a 11</span></div>
+      <div class="stat"><span class="stat-v">30 días</span><span class="stat-k">calendario para reclamar, desde el abono</span></div>
+    </div>
+    <ol class="cycles-strip" aria-label="Días y vigencia de la base por ciclo">
+      <li><span class="c-n">Ciclo 1</span><span class="c-d">39 <small>días</small></span><span class="c-v">28/05 – 27/06<br>lote 1B: 04/06 – 14/07</span></li>
+      <li><span class="c-n">Ciclo 2</span><span class="c-d">38 <small>días</small></span><span class="c-v">24/07 – 23/08</span></li>
+      <li><span class="c-n">Ciclo 3</span><span class="c-d">38 <small>días</small></span><span class="c-v">21/09 – 20/10<br>y 24/09 – 08/10</span></li>
+      <li class="tbd"><span class="c-n">Ciclo 4</span><span class="c-d">38 <small>días</small></span><span class="c-v">Por definir</span></li>
+      <li class="tbd"><span class="c-n">Ciclo 5</span><span class="c-d">38 <small>días</small></span><span class="c-v">Por definir</span></li>
+    </ol>
+  </section>
+
+  <div class="blocks">
+    <section class="block" aria-labelledby="b1">
+      <p class="idx">01</p>
+      <h3 id="b1">¿Quién puede recibirlo?</h3>
       <ul>
         <li>Matriculado en un colegio oficial del Distrito, en jornada diurna (mañana, tarde o única). La nocturna aplica solo para discapacidad o SRPA.</li>
         <li>Grados prejardín a 11 y aceleración. Menor de 19 años, salvo estudiantes con discapacidad.</li>
@@ -70,8 +94,9 @@
       </ul>
     </section>
 
-    <section class="card">
-      <h2>Tipo de subsidio y valor</h2>
+    <section class="block" aria-labelledby="b2">
+      <p class="idx">02</p>
+      <h3 id="b2">Tipo de subsidio y valor</h3>
       <div class="tablewrap"><table>
         <thead><tr><th>Tipo</th><th>Para quién</th><th class="n">Tipo de pago</th></tr></thead>
         <tbody>
@@ -80,12 +105,16 @@
           <tr><td>Discapacidad</td><td>Discapacidad no severa, 14 años o más</td><td class="n">1</td></tr>
           <tr><td>Discapacidad + acompañante</td><td>Discapacidad severa a cualquier edad, o menor de 14 con discapacidad</td><td class="n">2</td></tr>
         </tbody></table></div>
-      <p style="margin-top:10px"><b>Valor del día 2026: $5.600</b> ($5.100 para ciclos 2025).<br>Pago = días liquidados × $5.600 × tipo de pago.<br>Días liquidados = días del ciclo − fallas justificadas − fallas injustificadas.</p>
-      <p class="hint" style="margin:0">En un grupo familiar (mismo responsable), solo un hermano conserva el doble si estudian en el mismo colegio, sede y jornada, o en sedes a 1 km o menos. Los hermanos con discapacidad severa conservan ambos dobles.</p>
+      <dl class="formula">
+        <div><dt>Pago</dt><dd>días liquidados × $5.600 × tipo de pago</dd></div>
+        <div><dt>Días liquidados</dt><dd>días del ciclo − fallas justificadas − fallas injustificadas</dd></div>
+      </dl>
+      <p class="hint">En un grupo familiar (mismo responsable), solo un hermano conserva el doble si estudian en el mismo colegio, sede y jornada, o en sedes a 1 km o menos. Los hermanos con discapacidad severa conservan ambos dobles.</p>
     </section>
 
-    <section class="card">
-      <h2>Visitas domiciliarias</h2>
+    <section class="block" aria-labelledby="b3">
+      <p class="idx">03</p>
+      <h3 id="b3">Visitas domiciliarias</h3>
       <p>La visita verifica que el beneficiario vive en la dirección registrada, que estudia en la sede y que cumple la distancia.</p>
       <ul>
         <li><b>PAGAR (sujeto a verificación)</b>: visita efectiva y cumple la distancia.</li>
@@ -95,8 +124,9 @@
       </ul>
     </section>
 
-    <section class="card">
-      <h2>Causales de no pago</h2>
+    <section class="block" aria-labelledby="b4">
+      <p class="idx">04</p>
+      <h3 id="b4">Causales de no pago</h3>
       <ul>
         <li>Retirado, graduado, trasladado a ICBF o fallecido.</li>
         <li>Más de 10 fallas injustificadas acumuladas en el año.</li>
@@ -108,29 +138,17 @@
       </ul>
     </section>
 
-    <section class="card">
-      <h2>Ciclos y bases de pago 2026</h2>
-      <div class="tablewrap"><table>
-        <thead><tr><th>Ciclo</th><th class="n">Días</th><th>Vigencia de la base</th></tr></thead>
-        <tbody>
-          <tr><td>Ciclo 1</td><td class="n">39</td><td>28/05 – 27/06 (lote 1B: 04/06 – 14/07)</td></tr>
-          <tr><td>Ciclo 2</td><td class="n">38</td><td>24/07 – 23/08</td></tr>
-          <tr><td>Ciclo 3</td><td class="n">38</td><td>21/09 – 20/10 (y 24/09 – 08/10)</td></tr>
-          <tr><td>Ciclo 4</td><td class="n">38</td><td>Por definir</td></tr>
-          <tr><td>Ciclo 5</td><td class="n">38</td><td>Por definir</td></tr>
-        </tbody></table></div>
-      <p class="hint" style="margin:8px 0 0">Reclamaciones: hasta 30 días calendario después del abono.</p>
-    </section>
-
-    <section class="card">
-      <h2>Cómo usar esta herramienta</h2>
+    <section class="block wide" aria-labelledby="b5">
+      <p class="idx">05</p>
+      <h3 id="b5">Cómo usar esta herramienta</h3>
       <ol class="steps">
         <li>Cargue los archivos con <b>Datos cargados / actualizar</b>: liquidaciones de cada ciclo, consolidado de visitas, consolidado de pagos y visitas a IED.</li>
         <li>En <b>Tablero de visitas</b> vea las cifras generales y filtre por localidad, unidad de conteo y fechas.</li>
         <li>En <b>Consulta por documento</b> digite el número del estudiante para ver sus visitas, su liquidación por ciclo y el estado de cobro.</li>
         <li>En <b>Visitas IED</b> revise la programación y el resultado de las visitas de verificación a los colegios, por localidad, mes, estado e integrante del equipo.</li>
+        <li>En <b>Validación de campo</b> verifique la dirección registrada, las visitas, la visita atendida, los hermanos y los teléfonos del responsable. Es lo único que ven las cuentas con perfil de personal de campo.</li>
       </ol>
-      <p class="hint" style="margin:0">La base compartida se guarda cifrada. Las consultas requieren una cuenta autorizada. Cierre sesión al terminar.</p>
+      <p class="hint">La base compartida se guarda cifrada. Las consultas requieren una cuenta autorizada. Cierre sesión al terminar.</p>
     </section>
   </div>
 </div>
@@ -158,6 +176,40 @@
   </form>
   <div class="hint">Busca en las liquidaciones de cada ciclo, en el consolidado de pagos y en el consolidado de visitas domiciliarias. Clic en una fila de la liquidación para ver el detalle.</div>
   <div id="out" aria-live="polite"></div>
+</div>
+
+<!-- ================= VALIDACIÓN DE CAMPO ================= -->
+<div class="view" id="v-campo" hidden>
+  <div class="seg campo-modos" role="group" aria-label="Tipo de consulta">
+    <button type="button" data-modo="ben" aria-pressed="true">Beneficiario</button>
+    <button type="button" data-modo="sticker" aria-pressed="false">Visita por sticker</button>
+    <button type="button" data-modo="mias" aria-pressed="false">Mis visitas</button>
+    <button type="button" data-modo="resp" aria-pressed="false">Por responsable</button>
+  </div>
+  <form class="search campo-form" id="cfBen" autocomplete="off">
+    <label for="cDoc">Documento</label>
+    <input id="cDoc" inputmode="text" placeholder="Número del estudiante" required>
+    <label for="cDir">Dirección a verificar <span class="opc">(opcional)</span></label>
+    <input id="cDir" placeholder="Ej.: Calle 10 Sur # 5-20 Apto 302" maxlength="200">
+    <button class="primary" type="submit">Consultar</button>
+  </form>
+  <form class="search campo-form" id="cfSticker" autocomplete="off" hidden>
+    <label for="cSticker">Sticker de la visita</label>
+    <input id="cSticker" inputmode="numeric" placeholder="Ej.: 21385" required>
+    <button class="primary" type="submit">Consultar</button>
+  </form>
+  <form class="search campo-form" id="cfMias" autocomplete="off" hidden>
+    <label for="cDesde">Desde</label><input id="cDesde" type="date" required>
+    <label for="cHasta">Hasta</label><input id="cHasta" type="date" required>
+    <button class="primary" type="submit">Consultar</button>
+  </form>
+  <form class="search campo-form" id="cfResp" autocomplete="off" hidden>
+    <label for="cResp">Documento del responsable</label>
+    <input id="cResp" inputmode="text" placeholder="Número de documento" required>
+    <button class="primary" type="submit">Consultar</button>
+  </form>
+  <div class="hint" id="cHint">Muestra la dirección registrada (SIMAT y beneficio), las visitas registradas en el consolidado, si ya tiene visita atendida, los hermanos (mismo responsable) y los teléfonos registrados del responsable.</div>
+  <div id="campoOut" aria-live="polite"></div>
 </div>
 
 <!-- ================= VISITAS IED ================= -->
@@ -223,12 +275,13 @@
 </div>
 <script defer src="/assets/xlsx.cc015130aa8521e7.js"></script>
 <script defer src="/assets/leaflet.dc71f8a6880bc3ca.js"></script>
-<script defer src="/assets/extract.e59bbb26fe92d8bb.js"></script>
-<script defer src="/assets/core.c48133de62f4315d.js"></script>
+<script defer src="/assets/extract.91e69ac6cb6187fe.js"></script>
+<script defer src="/assets/core.3ea387aae925d212.js"></script>
 <script defer src="/assets/sedes.c69df81f2a01d410.js"></script>
-<script defer src="/assets/auth.bdc90bef2e86e7ae.js"></script>
-<script defer src="/assets/app.a3ae913d22fd32e1.js"></script>
-<script defer src="/assets/ied.2164d2c90e142ca0.js"></script>
-<script defer src="/assets/secure.844214badc539436.js"></script>
+<script defer src="/assets/auth.a7bca7aeab3fdc6a.js"></script>
+<script defer src="/assets/app.f465894bdb2b0b3f.js"></script>
+<script defer src="/assets/ied.7f07b6040434e9ee.js"></script>
+<script defer src="/assets/campo.d93ecb69c6381032.js"></script>
+<script defer src="/assets/secure.050f337de5c493ce.js"></script>
 </body>
 </html>

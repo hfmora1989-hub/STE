@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
-Write-Host 'Proyecto: ste2026-app. Se crearán únicamente los cuatro correos de functions/access.json.'
+Write-Host 'Proyecto: ste2026-app. Se crearán únicamente los correos de functions/access.json que aún no tengan cuenta (administradores y personal de campo).'
 Write-Host 'Ingrese la contraseña inicial acordada. No se guardará en archivos ni se imprimirá.'
 $stePassword = Read-Host 'Contraseña inicial' -AsSecureString
 $stePointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($stePassword)

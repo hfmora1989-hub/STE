@@ -31,10 +31,22 @@ function decrypt(bytes, raw) {
   const zipped = Buffer.concat([cipher.update(Buffer.from(e.body,'base64')),cipher.final()]);
   return JSON.parse(zlib.gunzipSync(zipped,{maxOutputLength:MAX_PLAIN}).toString());
 }
+// Perfiles: "admin" (todo, como hasta ahora) y "campo" (solo validación de campo, sin cargas).
+// El perfil sale de access.json en el servidor; nunca de lo que declare el cliente o el token.
+const ACCIONES = {
+  admin: ['session','password','metadata','dashboard','consult','upload','ied','campo','campoVisita','campoMias','campoResp'],
+  campo: ['session','password','campo','campoVisita','campoMias','campoResp']
+};
 function identity(token) {
   const email = String(token?.email || '').toLowerCase();
   if (!token?.uid || !Object.hasOwn(ACCESS,email) || token.steAccess !== true || token.firebase?.sign_in_provider !== 'password') throw fail(403,'Cuenta no autorizada.');
-  return {uid:token.uid, email, upload:ACCESS[email].upload, verified:token.email_verified === true, mustChange:token.stePasswordChangeRequired !== false};
+  const a = ACCESS[email], rol = a.rol === 'campo' ? 'campo' : 'admin';
+  return {uid:token.uid, email, rol, upload:rol === 'admin' && a.upload === true,
+    verificador:typeof a.verificador === 'string' ? a.verificador.trim().toUpperCase() : '',
+    verified:token.email_verified === true, mustChange:token.stePasswordChangeRequired !== false};
+}
+function allowed(user, action) {
+  if (!(ACCIONES[user.rol] || []).includes(action)) throw fail(403,'Su perfil no tiene acceso a esta sección.');
 }
 function authorized(user) {
   if (!user.verified) throw fail(403,'Verifique su correo antes de consultar.');
@@ -52,4 +64,4 @@ function checkQuota(old, action, now = Date.now()) {
   q.requests++; if (action === 'consult') q.consults++; if (action === 'upload') q.uploads++;
   return q;
 }
-module.exports = {fail, MAX_PLAIN, keyring, encrypt, decrypt, identity, authorized, passwordPolicy, digest, checkQuota};
+module.exports = {fail, MAX_PLAIN, ACCIONES, keyring, encrypt, decrypt, identity, allowed, authorized, passwordPolicy, digest, checkQuota};

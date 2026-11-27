@@ -10,7 +10,10 @@ const {storageAdapter}=require('./store.cjs');
 initializeApp();
 const dataKeys=defineSecret('STE_DATA_KEYS'),auditKey=defineSecret('STE_AUDIT_KEY');
 const bucket=defineString('STE_PRIVATE_BUCKET');
-exports.steApi=onRequest({region:'us-central1',memory:'1GiB',timeoutSeconds:120,maxInstances:2,concurrency:1,cors:false,invoker:'public',serviceAccount:'ste-api@ste2026-app.iam.gserviceaccount.com',secrets:[dataKeys,auditKey]},async(req,res)=>{
-  const handler=createHandler({auth:getAuth(),store:storageAdapter(getStorage().bucket(bucket.value())),keys:dataKeys.value(),auditKey:auditKey.value(),audit:entry=>logger.info('ste_audit',entry)});
-  return handler(req,res);
+let cachedHandler=null;
+exports.steApi=onRequest({region:'us-central1',memory:'1GiB',timeoutSeconds:120,maxInstances:2,concurrency:20,cors:false,invoker:'public',serviceAccount:'ste-api@ste2026-app.iam.gserviceaccount.com',secrets:[dataKeys,auditKey]},async(req,res)=>{
+  if(!cachedHandler){
+    cachedHandler=createHandler({auth:getAuth(),store:storageAdapter(getStorage().bucket(bucket.value())),keys:dataKeys.value(),auditKey:auditKey.value(),audit:entry=>logger.info('ste_audit',entry)});
+  }
+  return cachedHandler(req,res);
 });

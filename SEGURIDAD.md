@@ -17,7 +17,7 @@ flowchart LR
 | Control | Implementación y evidencia |
 |---|---|
 | Identidad | `src/auth.js`: correo/contraseña y persistencia solo en memoria. Sin registro en interfaz. |
-| Autorización | `functions/security.cjs`: allowlist exacta de cuatro correos, claim administrativo `steAccess`, proveedor password, correo verificado y contraseña inicial cambiada. |
+| Autorización | `functions/security.cjs`: allowlist exacta de correos, claim administrativo `steAccess`, proveedor password, correo verificado y contraseña inicial cambiada. Perfiles: administrador (todas las acciones) y personal de campo (solo `campo*`, sin cargas); el perfil sale de `access.json` en el servidor y se aplica antes de leer la base. |
 | Backend obligatorio | `functions/handler.cjs`: `verifyIdToken(token,true)` antes de leer datos; comprueba también revocación/usuario deshabilitado mediante Admin SDK. |
 | Cifrado | AES-256-GCM, clave de 32 bytes aleatoria, IV de 12 bytes nuevo por escritura, tag de 16 bytes y AAD ligado a versión/key id. HTTPS para tránsito. |
 | Gestión de claves | Keyring solo servidor vía Secret Manager. Copia de preparación protegida por Windows DPAPI CurrentUser; fuera de public, ZIP y Git. |

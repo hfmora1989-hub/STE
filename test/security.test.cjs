@@ -38,8 +38,8 @@ test('Token inválido, revocado, correo ajeno, registro propio o proveedor incor
     const app=setup(config);assert.ok([401,403].includes((await app.request('metadata')).code));assert.equal(app.reads,0);assert.equal(app.revokedCheck,true);
   }
 });
-test('Las cuatro cuentas reciben derechos y terceros no pueden declararse administrador',()=>{
-  for(const email of Object.keys(require('../functions/access.json')))assert.equal(S.identity({...token,email}).upload,true);
+test('Las cuentas administradoras reciben derechos y terceros no pueden declararse administrador',()=>{
+  for(const [email,a] of Object.entries(require('../functions/access.json')))assert.equal(S.identity({...token,email}).upload,a.rol!=='campo'&&a.upload===true);
   assert.throws(()=>S.identity({...token,email:'intruso@example.test',admin:true}),/autorizada/);
 });
 test('Verificación y cambio inicial son obligatorios para datos y cargas',async()=>{
@@ -110,4 +110,16 @@ test('Carga válida se cifra y no devuelve filas; falla de validación no escrib
 test('Reglas y código cliente no incluyen credenciales privadas ni caché de datos',()=>{
   const root=path.resolve(__dirname,'..');const rules=fs.readFileSync(path.join(root,'sitio_firebase/storage.rules'),'utf8');assert.match(rules,/allow read, write: if false/);
   const app=fs.readFileSync(path.join(root,'src/app.js'),'utf8'),secure=fs.readFileSync(path.join(root,'src/secure.js'),'utf8');assert.ok(!app.includes('indexedDB.open'));assert.ok(!secure.includes('localStorage.setItem'));assert.ok(!secure.includes('STE_DATA_KEYS'));assert.ok(secure.includes("indexedDB.deleteDatabase('consulta-ste')"));
+});
+test('Caché de servidor reutiliza dataset por generación y recarga si cambia',async()=>{
+  let downloads=0,generation='1',current=S.encrypt(dataset,keys);
+  const app=setup({store:{async quota(){},async readIfChanged(known){if(known===generation)return {unchanged:true,generation};downloads++;return {bytes:current,generation};},async write(b){generation='2';current=b;}}});
+  assert.equal((await app.request('consult',{doc:'TEST-A'})).code,200);
+  assert.equal((await app.request('consult',{doc:'TEST-B'})).code,200);
+  assert.equal(downloads,1);
+  const rows=[['IDENTIFICACIÓN DEL BENEFICIARIO','GEOREFERENCIACIÓN','FECHA VISITA','RECOMENDACIÓN FINAL'],['TEST-D','CUMPLE','03/09/2026','PAGAR']];
+  const gzip=zlib.gzipSync(JSON.stringify({name:'fixture.xlsx',expected:'vis',rows})).toString('base64');
+  assert.equal((await app.request('upload',{gzip})).code,200);
+  const r=await app.request('consult',{doc:'TEST-D'});
+  assert.equal(r.code,200);assert.equal(r.result.visitas.n,1);assert.equal(downloads,2);
 });

@@ -1,6 +1,6 @@
 # STE — versión 2.0.0: acceso y base compartida cifrada
 
-**La documentación vigente es [ACTUALIZACION-SEGURA.md](ACTUALIZACION-SEGURA.md), [SEGURIDAD.md](SEGURIDAD.md) y [VALIDACION-SEGURA.md](VALIDACION-SEGURA.md).** Se prepararon localmente autenticación por correo, cuatro usuarios autorizados y una copia cifrada de la base existente. No se han creado cuentas en Firebase ni publicado esta versión.
+**La documentación vigente es [ACTUALIZACION-SEGURA.md](ACTUALIZACION-SEGURA.md), [SEGURIDAD.md](SEGURIDAD.md) y [VALIDACION-SEGURA.md](VALIDACION-SEGURA.md).** El perfil «Personal de campo» y la pestaña «Validación de campo» se describen en [CAMBIOS-PERFIL-CAMPO.md](CAMBIOS-PERFIL-CAMPO.md). Se prepararon localmente autenticación por correo, cuatro usuarios autorizados y una copia cifrada de la base existente. No se han creado cuentas en Firebase ni publicado esta versión.
 
 El contenido siguiente se conserva como historial de la versión 1.1.0. Su descripción de carga local, mapas y ausencia de usuarios ya no corresponde a la aplicación actual. No siga sus instrucciones de publicación.
 

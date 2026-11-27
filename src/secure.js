@@ -13,6 +13,7 @@ function emptyMemory(){
   if(MAP){MAP.remove();MAP=null;}
   iedReset();
   ['#out','#dash','#infoData','#log','#list-liq','#list-vis','#list-pag','#list-ied','#iNote'].forEach(s=>{if($(s))$(s).textContent='';});
+  campoReset();
   $('#q').value='';$('#dataStatus').textContent='Inicie sesión para consultar la base compartida';
 }
 async function closeSession(){
@@ -144,14 +145,17 @@ async function enter(){
   if(!s.verified){$('#authMessage').textContent='Verifique su correo con el botón y abra el enlace recibido. Luego pulse Ya verifiqué mi correo.';return;}
   if(s.mustChange){$('#authMessage').textContent='Antes de acceder, cambie su contraseña inicial por una personal.';return;}
   session=s;$('#authPanel').hidden=true;$('#accountPanel').hidden=false;$('#workspace').hidden=false;
-  $('#accountEmail').textContent=s.email;$('#btnDatos').hidden=!s.upload;
+  $('#accountEmail').textContent=s.email+(s.rol==='campo'?' · personal de campo':'');$('#btnDatos').hidden=!s.upload;
   touch();sessionTimer=setTimeout(()=>{closeSession();$('#authMessage').textContent='La sesión de 60 minutos terminó. Inicie sesión de nuevo.';},60*60*1000);
+  campoRol(s);
+  // El perfil de campo no consulta metadatos, tablero ni IED: el servidor se los negaría.
+  if(s.rol==='campo'){showView('campo');setTimeout(()=>$('#cDoc').focus(),0);return;}
   await metadata();if(currentView==='tablero')await renderDash();if(currentView==='ied')await renderIED(true);
 }
 (async function initSecure(){
   // Elimina la caché privada creada por versiones anteriores de esta herramienta.
   try{const r=indexedDB.deleteDatabase('consulta-ste');r.onerror=()=>{};}catch{}
-  $('#loading').remove();emptyMemory();initNav();initDash();initIED();
+  $('#loading').remove();emptyMemory();initNav();initDash();initIED();initCampo();
   if(new URLSearchParams(location.search).has('doc'))history.replaceState(null,'',location.pathname+location.hash);
   $('#loginForm').addEventListener('submit',async ev=>{
     ev.preventDefault();const button=$('#loginButton');button.disabled=true;$('#authMessage').textContent='Validando acceso…';

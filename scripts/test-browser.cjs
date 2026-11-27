@@ -22,7 +22,7 @@ const server=http.createServer(async(req,res)=>{
   if(/^\/assets\/auth\.[a-f0-9]+\.js$/.test(req.url)){res.setHeader('Content-Type','text/javascript');res.end(authFixture);return;}
   const target=path.resolve(pub,'.'+(req.url==='/'?'/index.html':req.url));
   if(!target.startsWith(pub+path.sep)||!fs.existsSync(target)){res.statusCode=404;res.end();return;}
-  res.setHeader('Content-Type',target.endsWith('.js')?'text/javascript':target.endsWith('.css')?'text/css':'text/html');res.end(fs.readFileSync(target));
+  res.setHeader('Content-Type',target.endsWith('.js')?'text/javascript':target.endsWith('.css')?'text/css':target.endsWith('.woff2')?'font/woff2':'text/html');res.end(fs.readFileSync(target));
 });
 async function main(){
   await new Promise(r=>server.listen(5179,'127.0.0.1',r));

@@ -103,9 +103,21 @@ var STE = (function () {
       medios: C('MEDIOS_ALTERNATIVOS'), cicloAb: C('CICLOABONADO'), fj: C('FALLAS_JUSTIF_CICLO_A_PAGAR'),
       obsAsis: C('OBSERVACION_ASISTENCIA'), totInj: C('TOTAL_FALLAS_INJUSTIFICADAS_ 2026'), ajustes: C('AJUSTES A REALIZAR'),
       dias: C('DIAS_CICLO'), total: C('TOTAL_DIAS_A_LIQUIDAR'), pago: C('PAGO_SUBSIDIO'), tarjeta: C('TARJETATULLAVE'),
-      subtotal: C('SUBTOTAL'), obsPago: C('OBSERVACIONES_DE_PAGO')
+      subtotal: C('SUBTOTAL'), obsPago: C('OBSERVACIONES_DE_PAGO'),
+      // Validación de campo: identidad, direcciones y responsable (tomados de la base SED/SIMAT del ciclo)
+      perId: C('PER_ID'), dirBen: C('DIRECCION_RESIDENCIA_BENEFICIO'), dirMat: C('DIRECCION_RESIDENCIA_MATRICULA'),
+      barrio: C('BARRIO_RESIDENCIA_BENEFICIO'), tipoDocResp: C('NOMBRE_TIPO_DOC_RESPONSABLE'), nombreResp: C('NOMBRE_RESPONSABLE'),
+      telPago: C('TELEFONO_PAGO'), telMat: C('TELEFONO_MATRICULA'), telRes: C('TELEFONO_RESIDENCIA_MODULO'),
+      tel1: C('TELEFONO_1'), tel2: C('TELEFONO_2'), tel3: C('TELEFONO_3')
     };
     var g = function (r, i) { return i >= 0 ? r[i] : null; };
+    var tels = function (r) {
+      var seen = [];
+      [c.tel1, c.tel2, c.tel3, c.telRes].forEach(function (i) {
+        var t = normDoc(g(r, i)); if (t && t !== '0' && seen.indexOf(t) < 0) seen.push(t);
+      });
+      return seen.join(' · ');
+    };
     var out = [], lotes = Object.create(null);
     for (var i = h + 1; i < rows.length; i++) {
       var r = rows[i];
@@ -133,7 +145,10 @@ var STE = (function () {
           nombre: txt(g(r, c.nombre)), tipoDoc: txt(g(r, c.tipoDoc)), colegio: txt(g(r, c.colegio)), sede: txt(g(r, c.sede)),
           dane: txt(g(r, c.dane)), jornada: txt(g(r, c.jornada)), grado: txt(g(r, c.grado)), locRes: txt(g(r, c.locRes)),
           tipoTrans: txt(g(r, c.tipoTrans)), tipoPago: txt(g(r, c.tipoPago)), disc: txt(g(r, c.disc)), edad: txt(g(r, c.edad)),
-          tipoBen: txt(g(r, c.tipoBen)), estado: txt(g(r, c.estado))
+          tipoBen: txt(g(r, c.tipoBen)), estado: txt(g(r, c.estado)),
+          perId: normDoc(g(r, c.perId)), dirBen: txt(g(r, c.dirBen)), dirMat: txt(g(r, c.dirMat)), barrio: txt(g(r, c.barrio)),
+          tipoDocResp: txt(g(r, c.tipoDocResp)), docResp: normDoc(g(r, c.docResp)), nombreResp: txt(g(r, c.nombreResp)),
+          telPago: normDoc(g(r, c.telPago)), telMat: normDoc(g(r, c.telMat)), tels: tels(r)
         }
       });
     }
@@ -165,7 +180,9 @@ var STE = (function () {
       recom: findStart('RECOMENDACIÓN FINAL'), colegio: C('COLEGIO MATRICULA'), sede: C('SEDE MATRICULA'),
       loc: C('LOCALIDAD RESIDENCIA'), locCol: C('LOCALIDAD COLEGIO MATRICULA'),
       lat: C('LATITUD'), lon: C('LONGITUD'), dirVisita: C('DIRECCION DONDE SE REALIZA LA VISITA'), dirBen: C('DIRECCIÓN BENEFICIO'),
-      daneSede: C('CODIGO DANE SEDE MATRICULA'), dirSede: C('DIRECCION SEDE - COLEGIO')
+      daneSede: C('CODIGO DANE SEDE MATRICULA'), dirSede: C('DIRECCION SEDE - COLEGIO'),
+      docResp: C('IDENTIFICACIÓN DEL RESPONSABLE'), nombreResp: C('NOMBRE DEL RESPONSABLE'), telResp: C('TELEFONO RESPONSABLE'),
+      recibe: findStart('ASPECTO A EVALUAR 2'), vinculo: findStart('ASPECTO A EVALUAR 3')
     };
     var g = function (r, i) { return i >= 0 ? r[i] : null; };
     var out = [];
@@ -183,7 +200,9 @@ var STE = (function () {
         grado: txt(g(r, c.grado)), jornada: txt(g(r, c.jornada)), georef: txt(g(r, c.georef)), recom: txt(g(r, c.recom)),
         colegio: txt(g(r, c.colegio)), sede: txt(g(r, c.sede)), loc: txt(g(r, c.loc)), locCol: txt(g(r, c.locCol)),
         lat: num(g(r, c.lat)), lon: num(g(r, c.lon)), dirVisita: txt(g(r, c.dirVisita)), dirBen: txt(g(r, c.dirBen)),
-        daneSede: normDoc(g(r, c.daneSede)), dirSede: txt(g(r, c.dirSede))
+        daneSede: normDoc(g(r, c.daneSede)), dirSede: txt(g(r, c.dirSede)),
+        docResp: normDoc(g(r, c.docResp)), nombreResp: txt(g(r, c.nombreResp)), telResp: txt(g(r, c.telResp)),
+        recibe: txt(g(r, c.recibe)), vinculo: txt(g(r, c.vinculo))
       });
     }
     return out;
@@ -226,9 +245,11 @@ var STE = (function () {
     'dias', 'fj', 'fi', 'total', 'pago', 'tarjeta', 'subtotal', 'decision', 'obs', 'obsVis', 'obsAsis', 'obsPago', 'evalTipo',
     'evalGrupo', 'dist', 'rutas', 'key', 'medios', 'fechaExc', 'totInj', 'ajustes'];
   var EST_FIELDS = ['doc', 'nombre', 'tipoDoc', 'colegio', 'sede', 'dane', 'jornada', 'grado', 'locRes', 'tipoTrans', 'tipoPago',
-    'disc', 'edad', 'tipoBen', 'estado', 'lote'];
+    'disc', 'edad', 'tipoBen', 'estado', 'lote', 'perId', 'dirBen', 'dirMat', 'barrio', 'tipoDocResp', 'docResp', 'nombreResp',
+    'telPago', 'telMat', 'tels'];
   var VIS_FIELDS = ['doc', 'nombre', 'periodo', 'semana', 'num', 'fecha', 'tipoVisita', 'origen', 'distancia', 'sticker',
-    'verificador', 'dirCorrecta', 'habita', 'estudia', 'estado', 'disc', 'obs', 'grado', 'jornada', 'georef', 'recom', 'colegio', 'sede', 'loc', 'locCol', 'lat', 'lon', 'dirVisita', 'dirBen', 'daneSede', 'dirSede'];
+    'verificador', 'dirCorrecta', 'habita', 'estudia', 'estado', 'disc', 'obs', 'grado', 'jornada', 'georef', 'recom', 'colegio', 'sede', 'loc', 'locCol', 'lat', 'lon', 'dirVisita', 'dirBen', 'daneSede', 'dirSede',
+    'docResp', 'nombreResp', 'telResp', 'recibe', 'vinculo'];
 
 
   // ---------- Consolidado de pagos ----------

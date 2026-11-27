@@ -11,9 +11,10 @@ function verify(project=root){
   const actual=walk(publicPath).sort(),expected=manifest.files.map(e=>e.file).sort();
   if(JSON.stringify(actual)!==JSON.stringify(expected))throw Error('Public contiene archivos no previstos o faltantes. No publique Excel, copias HTML ni datos personales.');
   for(const e of manifest.files){
-    if(!/^(assets\/[a-z]+\.[a-f0-9]{16}\.(js|css|png)|index\.html|robots\.txt)$/.test(e.file))throw Error('Archivo no permitido: '+e.file);
+    if(!/^(assets\/[a-z]+\.[a-f0-9]{16}\.(js|css|png|woff2)|index\.html|robots\.txt)$/.test(e.file))throw Error('Archivo no permitido: '+e.file);
     const bytes=fs.readFileSync(path.join(publicPath,e.file));
     if(bytes.length!==e.bytes||crypto.createHash('sha256').update(bytes).digest('hex')!==e.sha256)throw Error('Artefacto modificado: '+e.file);
+    if(e.file.endsWith('.woff2')){if(bytes.subarray(0,4).toString('latin1')!=='wOF2')throw Error('Fuente no válida: '+e.file);continue;}
     if(e.file.endsWith('.png')){if(bytes.subarray(0,8).toString('hex')!=='89504e470d0a1a0a')throw Error('Imagen no válida: '+e.file);continue;}
     const text=bytes.toString('utf8');
     if(/EMBEDDED_B64|__DATA__|H4sIA[A-Za-z0-9+/]{100}/.test(text))throw Error('Se detectó un marcador de paquete de datos.');
@@ -29,7 +30,12 @@ function verify(project=root){
   if(!config.hosting.rewrites.some(r=>r.source==='/api/**'&&r.function?.functionId==='steApi'))throw Error('Falta la API privada.');
   const rules=fs.readFileSync(path.join(project,'sitio_firebase/storage.rules'),'utf8');
   if(!/allow read, write: if false/.test(rules)||/if true/.test(rules))throw Error('Storage debe denegar todo acceso cliente.');
-  console.log('Verificación correcta: archivos previstos, hashes íntegros, sin paquete de beneficiarios y scripts externos.');
+  // La API desplegada (sitio_firebase/functions) debe ser idéntica a la que pasó las pruebas (functions).
+  for(const name of ['index.cjs','handler.cjs','data.cjs','security.cjs','store.cjs','access.json','shared/extract.js','shared/core.js','shared/direcciones.js']){
+    const a=path.join(project,'functions',name),b=path.join(project,'sitio_firebase/functions',name);
+    if(!fs.existsSync(b)||!fs.readFileSync(a).equals(fs.readFileSync(b)))throw Error('La API a desplegar no coincide con functions/'+name+'. Ejecute npm.cmd run build.');
+  }
+  console.log('Verificación correcta: archivos previstos, hashes íntegros, API sincronizada, sin paquete de beneficiarios y scripts externos.');
   return true;
 }
 if(require.main===module)verify();

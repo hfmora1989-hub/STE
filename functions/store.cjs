@@ -13,6 +13,14 @@ function storageAdapter(bucket){
   }
   return {
     read:()=>readFile('private/dataset.enc'),
+    async readIfChanged(knownGeneration){
+      try {
+        const [meta]=await bucket.file('private/dataset.enc').getMetadata();
+        if(knownGeneration!=null&&String(meta.generation)===String(knownGeneration))return {unchanged:true,generation:meta.generation};
+        const [bytes]=await bucket.file('private/dataset.enc',{generation:meta.generation}).download();
+        return {bytes,generation:meta.generation};
+      }catch(e){if(Number(e.code)===404)return null;throw e;}
+    },
     write:(bytes,generation)=>writeFile('private/dataset.enc',bytes,generation),
     async quota(uid,action){
       // CAS de objeto compartido: límites consistentes entre instancias y despliegues.
